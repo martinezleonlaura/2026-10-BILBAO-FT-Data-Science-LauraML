@@ -3,7 +3,12 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 import os
 
+
 def preparar_df_ml(ruta_csv, ruta_salida_data='../data/'):
+    '''
+    Cargar el dataset original, aplicar 'feature engineering' basado en el protecto EDA,
+    Separar los defectos conocidos de 'Otro' y guardar train.csv y test.csv
+    '''
     df = pd.read_csv(ruta_csv)
 
     #Consolido las vbles objetivo:
@@ -19,11 +24,17 @@ def preparar_df_ml(ruta_csv, ruta_salida_data='../data/'):
     }
     df['Tipo_Defecto'] = df[defect_cols].idxmax(axis=1).map(labels)
 
-    #Feature Engineering basado en los hallazgos del EDa
+    #Feature Engineering basado en los hallazgos del EDA
     df['Es_Acero_A400'] = df['TypeOfSteel_A400']
     df['Ancho_Defecto'] =df['X_Maximum'] - df['X_Minimum']
     df['Alto_Defecto'] = df['Y_Maximum'] - df['Y_Minimum']
+    df['Ratio_Aspecto'] = df['Alto_Defecto'] / (df['Ancho_Defecto'] + 1e-5) #Sumo 1e-5 para evitar error si div entre 0
     df['X_Centro'] = (df['X_Minimum'] + df['X_Maximum']) / 2
+    df['Y_Centro'] = (df['Y_Minimum'] + df['Y_Maximum']) / 2
+    df['En_Cabeza_Plancha'] = (df['Y_Centro'] <= 300000).astype(int)
+    df['Dist_Linea_120'] = np.abs(df['X_Centro'] - 120)
+    df['Densidad_Luminosidad'] = df['Sum_of_Luminosity'] / (df['Pixels_Areas'] + 1)
+    df['Rango_Luminosidad'] = (df['Maximum_of_Luminosity'] - df['Minimum_of_Luminosity']) 
 
     #Divido el espesor (0: Fino, 1: Medio, 2: Grueso)
     df['Rango_Espesor'] = np.where(df['Steel_Plate_Thickness'] <= 60, 0,
@@ -63,6 +74,24 @@ def preparar_df_ml(ruta_csv, ruta_salida_data='../data/'):
     print(f' --> otros_sin_clasificar.csv: {df_otros.shape}')
 
     return df_train, df_test, df_otros, mapeo_target
+
+
+def obtener_xy(df):
+    #Separar features 'X' y target 'y' eliminando columnas de etiqueta.
+    X = df.copy()
+    cols_excluir = ['Tipo_Defecto', 'Target']
+    for c in cols_excluir:
+        if c in X.columns:
+            X = X.drop(columns=c)
+
+    if 'Target' in df.columns:
+        y = df['Target']
+    else:
+        y = None
+
+    return X, y
+    
+
 
 
 
