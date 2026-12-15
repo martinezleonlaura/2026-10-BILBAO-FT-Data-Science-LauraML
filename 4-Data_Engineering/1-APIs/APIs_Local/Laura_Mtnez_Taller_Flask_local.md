@@ -91,7 +91,7 @@ Hasta el momento hemos creado un endpoint y una ruta de acceso a todos los datos
 1. Añade la siguiente función para buscar por ID. Comprueba en los argumentos de la petición si existe ID. De ser así, buscamos en la base de datos con ese ID, y en caso contrario, devolvemos un mensaje de error.
 
 ```python
-@app.route('/api/v1/resources/book', methods=['GET'])
+@app.route('/api/v1/resources/book/', methods=['GET'])
 def api_id():
     if 'id' in request.args:
         id = int(request.args['id'])
