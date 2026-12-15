@@ -171,6 +171,7 @@ consulta su `README.md` para el listado de endpoints).
    Prueba `http://localhost:5000/user/all` en el navegador o con `curl` → devuelve 5 usuarios de
    ejemplo (seed).
 2. **Lectura crítica** (reporta lo que encuentres, no lo arregles):
+
    - ¿Por qué el `docker-compose.yml` de la carpeta **no persiste nada**? (Pista: ¿dónde vive la
      app dentro de la imagen y qué monta el volumen?)
    - ¿Qué hacen realmente PUT y POST en `app.py`? Compáralo con lo que documenta el README.
