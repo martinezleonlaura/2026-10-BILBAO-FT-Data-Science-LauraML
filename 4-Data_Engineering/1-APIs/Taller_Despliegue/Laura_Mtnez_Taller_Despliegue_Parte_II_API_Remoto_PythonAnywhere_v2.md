@@ -47,17 +47,17 @@ La app ya está hecha; el objetivo del taller es **desplegarla**, probarla desde
 
 Los paquetes del *system environment* **no consumen disco** (cita textual de la documentación de PythonAnywhere: los paquetes del system environment "don't use up any of your disk space"). Para Python 3.13, lo relevante para este taller:
 
-| Paquete                | Versión en innit (py3.13)                                        |
-| ---------------------- | ----------------------------------------------------------------- |
-| Flask                  | 3.0.3                                                             |
-| Werkzeug               | 3.0.4                                                             |
-| Jinja2                 | 3.1.4                                                             |
-| pandas                 | 2.2.2                                                             |
-| numpy                  | 2.1.0                                                             |
-| scipy                  | 1.14.1                                                            |
-| **scikit-learn** | **1.6.0** ← encaja exactamente con `ad_model.solved.pkl` |
-| joblib                 | 1.4.2                                                             |
-| requests               | 2.32.3                                                            |
+| Paquete                | Versión en innit (py3.13)                                 |
+| ---------------------- | ---------------------------------------------------------- |
+| Flask                  | 3.0.3                                                      |
+| Werkzeug               | 3.0.4                                                      |
+| Jinja2                 | 3.1.4                                                      |
+| pandas                 | 2.2.2                                                      |
+| numpy                  | 2.1.0                                                      |
+| scipy                  | 1.14.1                                                     |
+| **scikit-learn** | **1.6.0** ← encaja exactamente con `ad_model.pkl` |
+| joblib                 | 1.4.2                                                      |
+| requests               | 2.32.3                                                     |
 
 > En Python 3.11/3.12 el scikit-learn preinstalado es 1.5.2. Si tu cuenta solo ofrece 3.11/3.12, no importa: la sección 4 incluye una alternativa que genera el modelo en el propio servidor.
 
